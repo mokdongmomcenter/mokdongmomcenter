@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>목동어머니재가센터 | 서울·경기·인천 방문요양 전문</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue:        #2196C9;
+    --blue-dark:   #1677A0;
+    --blue-light:  #56B8E0;
+    --blue-pale:   #E3F5FC;
+    --yellow:      #FFD84D;
+    --yellow-dark: #F0B800;
+    --red-hl:      #E03030;
+    --text:        #1A1A1A;
+    --text-mid:    #444;
+    --text-light:  #777;
+    --white:       #FFFFFF;
+    --bg:          #F4F8FD;
+    --border:      #C8DFEE;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    font-family:'Noto Sans KR', sans-serif;
+    color:var(--text); background:var(--white); line-height:1.7;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(255,255,255,0.97);
+    border-bottom:3px solid var(--blue);
+    padding:0 20px; height:64px;
+    display:flex; align-items:center; justify-content:space-between;
+    backdrop-filter:blur(8px);
+  }
+  .logo {
+    font-family:'Noto Sans KR', sans-serif;
+    font-size:17px; font-weight:900;
+    color:var(--blue); text-decoration:none; line-height:1.3;
+    letter-spacing:-0.01em;
+  }
+  .logo span {
+    display:block; font-size:11px; font-weight:400;
+    color:var(--text-light);
+    letter-spacing:0.06em; margin-top:2px;
+  }
+  .header-tel {
+    display:flex; align-items:center; gap:7px;
+    background:var(--yellow); color:var(--blue-dark);
+    padding:9px 16px; border-radius:24px;
+    font-size:16px; font-weight:900; text-decoration:none;
+    transition:background 0.2s; white-space:nowrap;
+    letter-spacing:0.01em;
+  }
+  .header-tel:hover { background:#ffe033; }
+
+  /* ── HERO ── */
+  .hero {
+    margin-top:64px;
+    background: linear-gradient(150deg, #2196C9 0%, #1A82B0 55%, #115F85 100%);
+    padding:72px 24px 80px; text-align:center;
+    position:relative; overflow:hidden;
+  }
+  .hero::before {
+    content:''; position:absolute; top:-60px; right:-60px;
+    width:300px; height:300px;
+    background:radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 65%);
+    border-radius:50%;
+  }
+  .hero::after {
+    content:''; position:absolute; bottom:-40px; left:-40px;
+    width:220px; height:220px;
+    background:radial-gradient(circle, rgba(245,196,0,0.1) 0%, transparent 65%);
+    border-radius:50%;
+  }
+  .hero-badge {
+    display:inline-block; background:var(--yellow); color:var(--blue-dark);
+    font-size:15px; font-weight:900; padding:6px 18px;
+    border-radius:20px; margin-bottom:22px; letter-spacing:0.06em;
+  }
+  .hero h1 {
+    font-family:'Noto Sans KR', sans-serif;
+    font-size:clamp(24px, 6vw, 40px); font-weight:900;
+    color:var(--white); line-height:1.5; margin-bottom:12px;
+    letter-spacing:-0.02em;
+  }
+  .hero h1 em { font-style:normal; color:var(--yellow); }
+  .hero-sub-copy {
+    font-size:16px; color:rgba(255,255,255,0.85);
+    margin-bottom:10px; font-weight:500;
+  }
+  .hero-highlight {
+    display:block;
+    font-size:17px; font-weight:700;
+    color:var(--yellow);
+    margin-bottom:32px; letter-spacing:0.02em;
+  }
+  .hero-cta-wrap {
+    display:flex; flex-wrap:wrap; gap:12px;
+    justify-content:center; margin-bottom:14px;
+  }
+  .hero-cta {
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--yellow); color:var(--blue-dark);
+    padding:16px 32px; border-radius:50px;
+    font-size:16px; font-weight:900; text-decoration:none;
+    box-shadow:0 8px 24px rgba(0,0,0,0.25);
+    transition:transform 0.2s, box-shadow 0.2s;
+    letter-spacing:0.01em;
+  }
+  .hero-cta:hover { transform:translateY(-2px); box-shadow:0 12px 32px rgba(0,0,0,0.3); }
+  .hero-cta.outline {
+    background:transparent; color:white;
+    border:2px solid rgba(255,255,255,0.6);
+    box-shadow:none;
+  }
+  .hero-cta.outline:hover { background:rgba(255,255,255,0.1); }
+  .hero-note { font-size:15px; color:rgba(255,255,255,0.88); }
+
+  /* ── TRUST STRIP ── */
+  .trust-strip {
+    background:var(--yellow); padding:18px 24px;
+    display:flex; justify-content:center; flex-wrap:wrap; gap:0;
+    border-bottom:3px solid var(--yellow-dark);
+  }
+  .trust-item {
+    color:var(--blue-dark); text-align:center;
+    padding:4px 24px; border-right:2px solid rgba(20,79,143,0.2);
+  }
+  .trust-item:last-child { border-right:none; }
+  .trust-item strong {
+    display:block; font-size:17px; font-weight:900;
+    font-family:'Noto Sans KR', sans-serif; letter-spacing:-0.01em;
+  }
+  .trust-item span { font-size:16px; opacity:0.8; letter-spacing:0.03em; font-weight:500; }
+
+  /* ── SECTION ── */
+  section { padding:80px 24px; }
+  .section-inner { max-width:760px; margin:0 auto; }
+  .section-label {
+    font-size:16px; font-weight:700; letter-spacing:0.14em;
+    color:var(--blue-light); text-transform:uppercase; margin-bottom:10px;
+  }
+  .section-title {
+    font-family:'Noto Sans KR', sans-serif;
+    font-size:clamp(22px, 4vw, 30px); font-weight:900;
+    color:var(--text); margin-bottom:12px; line-height:1.4;
+    letter-spacing:-0.02em;
+  }
+  .section-title .hl { color:var(--blue); }
+  .section-desc { font-size:15px; color:var(--text-mid); margin-bottom:40px; line-height:1.85; }
+
+  /* ── TARGET ── */
+  .target-bg { background:var(--blue-pale); }
+  .target-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+  }
+  .target-left {
+    background:white; border-radius:16px; padding:28px 24px;
+    border:2px dashed var(--border);
+  }
+  .target-left h3 {
+    font-size:22px; font-weight:900; color:var(--text);
+    margin-bottom:20px; letter-spacing:-0.01em;
+  }
+  .target-item {
+    display:flex; align-items:flex-start; gap:8px;
+    margin-bottom:14px; font-size:18px; line-height:1.7;
+  }
+  .star { font-size:18px; margin-top:1px; }
+  .target-item.red { color:var(--red-hl); font-weight:700; }
+  .target-item.blue-t { color:var(--blue); font-weight:700; }
+  .target-right {
+    display:grid; grid-template-rows:repeat(4,1fr); gap:10px;
+  }
+  .service-tag {
+    background:var(--blue); color:white;
+    border-radius:10px; padding:0 20px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:20px; font-weight:900; letter-spacing:0.06em;
+    min-height:64px;
+    transition:background 0.2s;
+  }
+  .service-tag:hover { background:var(--blue-dark); }
+
+  /* ── STORY ── */
+  .story-bg { background:#FFFDF5; }
+  .story-card {
+    background:white; border-radius:20px; padding:40px 36px;
+    border:2px solid var(--yellow); position:relative;
+  }
+  .story-card::before {
+    content:''; position:absolute; top:0; left:0;
+    width:100%; height:6px; background:var(--yellow);
+    border-radius:18px 18px 0 0;
+  }
+  .story-quote {
+    font-size:56px; color:#FFE066;
+    font-family:Georgia, serif; line-height:0.7;
+    margin-bottom:10px; display:block;
+  }
+  .story-intro {
+    font-size:16px; color:var(--text-mid);
+    margin-bottom:28px; padding-bottom:22px;
+    border-bottom:1px solid #EEE;
+    font-style:italic; line-height:1.8;
+  }
+  .story-items { display:grid; gap:22px; }
+  .story-item h3 {
+    font-size:15px; font-weight:700; color:var(--blue);
+    margin-bottom:6px; padding-left:12px;
+    border-left:4px solid var(--yellow);
+  }
+  .story-item p {
+    font-size:16px; color:var(--text-mid);
+    line-height:1.85; padding-left:12px;
+  }
+  .story-closing {
+    margin-top:28px; padding:20px 22px;
+    background:var(--blue-pale); border-radius:12px;
+    font-size:16px; color:var(--blue-dark);
+    line-height:1.9; font-weight:600;
+    border-left:4px solid var(--blue);
+  }
+
+  /* ── WHY ── */
+  .cards {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:16px;
+  }
+  .card {
+    background:white; border-radius:16px; padding:26px 22px;
+    border:2px solid var(--border);
+    transition:transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  }
+  .card:hover {
+    transform:translateY(-4px);
+    box-shadow:0 12px 32px rgba(27,107,191,0.12);
+    border-color:var(--blue-light);
+  }
+  .card-icon { font-size:28px; margin-bottom:14px; display:block; }
+  .card h3 { font-size:15px; font-weight:700; color:var(--blue); margin-bottom:8px; }
+  .card p { font-size:15px; color:var(--text-mid); line-height:1.75; }
+
+  /* ── SERVICE LIST ── */
+  .service-bg { background:var(--blue-pale); }
+  .service-list { display:grid; gap:12px; }
+  .service-item {
+    display:flex; align-items:flex-start; gap:18px;
+    background:white; border-radius:14px; padding:20px 22px;
+    border-left:5px solid var(--blue);
+  }
+  .service-num {
+    font-size:20px; font-weight:900; color:var(--blue);
+    opacity:0.25; line-height:1; min-width:28px; padding-top:2px;
+  }
+  .service-content h3 { font-size:15px; font-weight:700; color:var(--blue); margin-bottom:4px; }
+  .service-content p { font-size:15px; color:var(--text-mid); line-height:1.75; }
+
+  /* ── CTA ── */
+  .cta-section {
+    background:linear-gradient(135deg, #2196C9 0%, #115F85 100%);
+    text-align:center; padding:80px 24px;
+    position:relative; overflow:hidden;
+  }
+  .cta-section::before {
+    content:''; position:absolute;
+    top:-30px; right:-30px; width:200px; height:200px;
+    background:radial-gradient(circle, rgba(245,196,0,0.15) 0%, transparent 70%);
+    border-radius:50%;
+  }
+  .cta-section h2 {
+    font-family:'Noto Sans KR', sans-serif;
+    font-size:clamp(18px,3.5vw,26px); color:white;
+    margin-bottom:10px; line-height:1.6; font-weight:900;
+    letter-spacing:-0.01em;
+  }
+  .cta-section .sub {
+    color:rgba(255,255,255,0.75); font-size:16px;
+    margin-bottom:36px; line-height:1.8;
+  }
+  .cta-tel-wrap {
+    display:flex; flex-wrap:wrap; gap:14px;
+    justify-content:center; margin-bottom:28px;
+  }
+  .cta-tel {
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--yellow); color:var(--blue-dark);
+    padding:16px 36px; border-radius:50px;
+    font-size:20px; font-weight:900; text-decoration:none;
+    letter-spacing:0.02em;
+    box-shadow:0 8px 28px rgba(0,0,0,0.2);
+    transition:transform 0.2s;
+  }
+  .cta-tel:hover { transform:translateY(-2px); }
+  .cta-tel.sub-tel {
+    background:rgba(255,255,255,0.15); color:white;
+    font-size:16px; padding:14px 28px;
+    border:2px solid rgba(255,255,255,0.4);
+    box-shadow:none;
+  }
+  .cta-tel.sub-tel:hover { background:rgba(255,255,255,0.25); }
+  .cta-address { color:rgba(255,255,255,0.65); font-size:15px; line-height:2; }
+  .cta-note {
+    margin-top:20px; display:inline-block;
+    background:rgba(255,255,255,0.12);
+    color:rgba(255,255,255,0.9); font-size:15px;
+    padding:12px 22px; border-radius:10px; line-height:1.8;
+    border:1px solid rgba(255,255,255,0.2);
+  }
+  .cta-slogan {
+    margin-top:28px; font-size:15px; font-weight:700;
+    color:var(--yellow); letter-spacing:0.02em;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background:#0D1F33; color:rgba(255,255,255,0.45);
+    padding:32px 24px; text-align:center;
+    font-size:15px; line-height:2;
+  }
+  footer strong { color:rgba(255,255,255,0.8); }
+
+  /* ── FLOAT ── */
+  .float-tel {
+    display:none; position:fixed; bottom:24px; right:20px;
+    background:var(--yellow); color:var(--blue-dark);
+    width:58px; height:58px; border-radius:50%;
+    align-items:center; justify-content:center;
+    font-size:24px; text-decoration:none; z-index:200;
+    box-shadow:0 6px 20px rgba(0,0,0,0.3);
+    font-weight:900;
+  }
+
+  @media (max-width:600px) {
+    /* 플로팅 버튼 */
+    .float-tel { display:flex; }
+
+    /* 헤더 */
+    header { padding:0 14px; }
+    .logo { font-size:15px; }
+    .header-tel { font-size:13px; padding:8px 13px; }
+
+    /* 히어로 */
+    .hero { padding:52px 20px 60px; }
+    .hero-badge { font-size:12px; padding:5px 14px; margin-bottom:16px; }
+    .hero h1 { font-size:26px; line-height:1.45; margin-bottom:10px; }
+    .hero-sub-copy { font-size:15px; margin-bottom:6px; }
+    .hero-highlight { font-size:15px; margin-bottom:24px; }
+    .hero-cta { font-size:15px; padding:14px 22px; width:100%; justify-content:center; }
+    .hero-note { font-size:13px; }
+
+    /* 신뢰띠 */
+    .trust-strip { gap:0; padding:14px 8px; }
+    .trust-item { border-right:none; padding:5px 12px; width:33.3%; }
+    .trust-item strong { font-size:14px; }
+    .trust-item span { font-size:10px; }
+
+    /* 섹션 공통 */
+    section { padding:56px 18px; }
+    .section-title { font-size:22px; }
+    .section-desc { font-size:14px; margin-bottom:28px; }
+
+    /* 이용대상자 */
+    .target-grid { grid-template-columns:1fr; gap:14px; }
+    .target-left { padding:22px 18px; }
+    .target-left h3 { font-size:19px; }
+    .target-item { font-size:16px; }
+    .service-tag { min-height:52px; font-size:18px; }
+
+    /* 스토리 */
+    .story-card { padding:26px 18px; }
+    .story-intro { font-size:15px; }
+    .story-item h3 { font-size:14px; }
+    .story-item p { font-size:13px; }
+    .story-closing { font-size:13px; padding:16px 16px; }
+
+    /* 카드 */
+    .cards { grid-template-columns:1fr; gap:12px; }
+    .card { padding:22px 18px; }
+
+    /* 서비스 리스트 */
+    .service-item { padding:16px 16px; gap:12px; }
+    .service-content h3 { font-size:15px; }
+    .service-content p { font-size:13px; }
+
+    /* CTA */
+    .cta-section { padding:56px 18px; }
+    .cta-section h2 { font-size:19px; line-height:1.6; }
+    .cta-section .sub { font-size:13px; margin-bottom:28px; }
+    .cta-tel { font-size:18px; padding:15px 28px; }
+    .cta-address { font-size:13px; }
+    .cta-note { font-size:13px; padding:10px 16px; }
+    .cta-slogan { font-size:14px; }
+
+    /* 푸터 */
+    footer { font-size:12px; padding:24px 18px; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(18px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  .fade  { animation:fadeUp 0.6s ease both; }
+  .fade2 { animation:fadeUp 0.6s 0.1s ease both; }
+  .fade3 { animation:fadeUp 0.6s 0.2s ease both; }
+  .fade4 { animation:fadeUp 0.6s 0.3s ease both; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">
+    목동어머니재가센터
+    <span>서울·경기·인천 방문요양 전문기관</span>
+  </a>
+  <a href="tel:02-2690-3779" class="header-tel">📞 02-2690-3779</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="fade">
+    <div class="hero-badge">서울·경기·인천 방문요양 전문센터</div>
+    <h1>가족을 향한 진심<br><em>어르신 곁에</em> 함께합니다</h1>
+    <p class="hero-sub-copy">거동이 불편하거나<br>일상생활이 어려운 어르신 댁에</p>
+    <div class="hero-highlight">직접 방문하여 돌봐드립니다</div>
+    <div class="hero-cta-wrap">
+      <a href="tel:02-2690-3779" class="hero-cta">
+        📞 무료 상담 전화하기 · 02-2690-3779
+      </a>
+    </div>
+    <p class="hero-note">전화 한 통으로<br>상담부터 서비스 이용 안내까지 도와드립니다</p>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-item">
+    <strong>무료 상담</strong>
+    <span>방문 안내 · 등급 신청 도움</span>
+  </div>
+  <div class="trust-item">
+    <strong>요양등급 신청</strong>
+    <span>등급 신청도 도와드립니다</span>
+  </div>
+  <div class="trust-item">
+    <strong>전 지역</strong>
+    <span>서울·경기·인천 케어 가능</span>
+  </div>
+</div>
+
+<!-- TARGET -->
+<section class="target-bg">
+  <div class="section-inner">
+    <p class="section-label">Who We Help</p>
+    <h2 class="section-title">이런 분들께 <span class="hl">방문요양</span> 서비스를 드립니다</h2>
+    <div class="target-grid">
+      <div class="target-left">
+        <h3>이용대상자</h3>
+        <div class="target-item">
+          <span class="star">★</span>
+          <span>거동이나 일상생활이 어려우신 분</span>
+        </div>
+        <div class="target-item red">
+          <span class="star">★</span>
+          <span>치매, 중풍, 파킨슨 등</span>
+        </div>
+        <div class="target-item blue-t">
+          <span class="star">★</span>
+          <span>노인성 질환</span>
+        </div>
+      </div>
+      <div class="target-right">
+        <div class="service-tag">신 체 활 동</div>
+        <div class="service-tag">일 상 생 활</div>
+        <div class="service-tag">개 인 활 동</div>
+        <div class="service-tag">정 서 지 원</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story-bg">
+  <div class="section-inner">
+    <p class="section-label">Our Story</p>
+    <h2 class="section-title">목동어머니재가센터는<br>이렇게 시작되었습니다</h2>
+    <div class="story-card">
+      <span class="story-quote">"</span>
+      <p class="story-intro">어머니가 아프셨을 때, 그 막막함을 너무나도 이해합니다.</p>
+      <div class="story-items">
+        <div class="story-item fade">
+          <h3>친정엄마를 모시기 위해 시작한 요양보호사</h3>
+          <p>친정엄마를 내 손으로 모시고 싶다는 생각에 요양보호사 자격증을 따기 시작했지만, 끝내 봐드리지도 못하고 보내드려야만 했습니다.</p>
+        </div>
+        <div class="story-item fade2">
+          <h3>친정아버지를 모시며 공부한 간호조무사</h3>
+          <p>그 이후, 덕분에 아버지를 집에서 모시고 보살펴드리다가 아쉬움 없이 보내드릴 수 있게 되어 감사한 마음입니다. 7년간 아버지를 모시며 간호조무사도 따고, 그 전부터 실무에서 일하며 경력을 쌓았습니다.</p>
+        </div>
+        <div class="story-item fade3">
+          <h3>시어머니를 모시며 따게 된 사회복지사</h3>
+          <p>치매에 걸리신 시어머니를 3년간 집에서 모시면서 사회복지사 자격도 취득하게 되었습니다. 어른들을 모시며 필요를 느끼고 하나하나 직접 경험하며 걸어왔습니다.</p>
+        </div>
+      </div>
+      <div class="story-closing fade4">
+        이 길을 걸어오기까지 가족을 향한 진심이 있었습니다.<br>
+        그 진심을 마음 깊이 잘 알기에, 목동어머니재가센터가 어르신들을 돌보는데 최선을 다하며 여러분들의 옆에서 힘이 되어드리겠습니다.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section>
+  <div class="section-inner">
+    <p class="section-label">Why Us</p>
+    <h2 class="section-title">선택하는 이유</h2>
+    <p class="section-desc">직접 가족을 돌본 경험에서 비롯된 진심 어린 서비스를 제공합니다.</p>
+    <div class="cards">
+      <div class="card">
+        <span class="card-icon">🤝</span>
+        <h3>가족 같은 돌봄</h3>
+        <p>직접 부모님을 모셔본 경험을 바탕으로, 어르신을 내 가족처럼 정성껏 케어합니다.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">📋</span>
+        <h3>요양등급 신청 도움</h3>
+        <p>요양등급 신청부터 급여 청구까지 복잡한 행정 절차를 친절하게 안내해 드립니다.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🗺️</span>
+        <h3>전 지역 케어 가능</h3>
+        <p>양천구·강서구는 물론 서울, 경기, 인천 전 지역 어르신들도 케어해 드립니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE -->
+<section class="service-bg">
+  <div class="section-inner">
+    <p class="section-label">Service</p>
+    <h2 class="section-title">방문요양 서비스 내용</h2>
+    <p class="section-desc">어르신의 상태와 필요에 맞춰 방문요양 서비스를 제공합니다.</p>
+    <div class="service-list">
+      <div class="service-item">
+        <div class="service-num">01</div>
+        <div class="service-content">
+          <h3>신체 활동 지원</h3>
+          <p>세면·목욕·옷 갈아입기·이동 보조 등 일상적인 신체 활동을 안전하게 도와드립니다.</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-num">02</div>
+        <div class="service-content">
+          <h3>일상생활 지원</h3>
+          <p>청소·세탁·장보기 등 가사 활동을 도와 어르신이 쾌적한 환경에서 생활할 수 있도록 합니다.</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-num">03</div>
+        <div class="service-content">
+          <h3>개인 활동 지원</h3>
+          <p>식사 준비·영양 관리, 병원 동행·외출 시 안전하게 동행하여 도움을 드립니다.</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-num">04</div>
+        <div class="service-content">
+          <h3>정서 지원</h3>
+          <p>말벗이 되어드리고 산책·여가 활동을 함께하며 어르신의 정서적 안정을 돕습니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="section-inner">
+    <h2>어르신 돌봄을 전문가에게 맡기고 싶다면?<br>부모님을 직접 집에서 돌보고 싶다면?</h2>
+    <p class="sub">먼저 전화로 상담 받아보세요.<br>지역에 상관없이 연락 먼저 주시면 친절하게 안내해드리겠습니다.</p>
+    <div class="cta-tel-wrap">
+      <a href="tel:02-2690-3779" class="cta-tel">
+        📞 02-2690-3779
+      </a>
+    </div>
+    <div class="cta-address">
+      <strong style="color:rgba(255,255,255,0.9)">목동어머니재가센터</strong><br>
+      서울특별시 양천구 지양로9길 23, 1층 102호
+    </div>
+    <div class="cta-note">
+      ✅ 양천구·강서구재가센터를 찾고 계신 분은 물론<br>
+      서울·경기·인천 전 지역 어르신들도 케어해 드립니다
+    </div>
+    <p class="cta-slogan">찾아가는 진실한 어르신 돌봄이 되어 드리겠습니다</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>목동어머니재가센터</strong><br>
+  서울특별시 양천구 지양로9길 23, 1층 102호<br>
+  대표전화 02-2690-3779<br>
+  © 목동어머니재가센터. All Rights Reserved.
+</footer>
+
+<!-- 모바일 플로팅 전화버튼 -->
+<a href="tel:02-2690-3779" class="float-tel">📞</a>
+
+</body>
+</html>
